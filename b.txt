@@ -1,0 +1,22 @@
+items 
+db.items.insertMany([{item:"Pen", qty:400, tags:3, status:"A", height:5}, {item:"Planner", qty:10, tags:2, status:"B", height:10}, {item:"Notebook", qty:500, tags:6, status:"B", height:7}, {item:"Marker", qty:50, tags:4, status:"A", height:9}, {item:"Board", qty:20, tags:1, status:"C", height:12}])
+
+warehouse
+db.warehouse.insertMany([{wid:1, item:"Planner", qty:10}, {wid:2, item:"Pen", qty:200}, {wid:3, item:"Board", qty:5}, {wid:4, item:"Marker", qty:60}, {wid:5, item:"Planner", qty:15}])
+
+3) Queries
+a) List items whose quantity > 300
+
+db.items.find({qty:{$gt:300}})
+
+b) List all items having tags < 5
+
+db.items.find({tags:{$lt:5}})
+
+c) Items where status = 'B' OR qty < 50 AND height > 8
+
+db.items.find({$or: [{status:"B"}, {qty:{$lt:50}, height:{$gt:8}}]})
+
+d) Warehouses having quantity of "Planner" < 20
+
+db.warehouse.find({item:"Planner", qty:{$lt:20}})
